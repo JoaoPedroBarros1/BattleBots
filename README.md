@@ -189,3 +189,38 @@ which action will let him stay alive for longer.
 If no imminent threat is found, he will try to corner the other bots to win.
 (Although he doesn't take into account the fact that he may not have the
 best priority, but he will not lose as well.)
+
+## Unseen Difficulties
+
+One of the things I didn't account for is that the movement is "even", there is
+no diagonal movement to change order of the bot's attack pattern. (Like that
+puzzle where the cop needs to catch the thief, but there is no triangle so that
+he is able to move "2" blocks to make his movement odd.)
+
+Think of a chess board. If two bots are in black squares, one square from
+each other, the first one to move will always lose. This changed the game's
+dynamic a bit, but not so much that it's boring to watch.
+
+## Extra Credit
+
+I'm doing a voxel-based game, and I'm trying to address the issue of complex
+decision making. I've tinkered with Behavior Trees, Finite State Machines, etc.,
+but when it comes to creating a smart character that can adapt to whatever I
+throw at it, I didn't know how to do it that well.
+
+I decided to use this project as an opportunity to see how I could develop
+an AI like that. Essentialy I turned the game into how a `SmartBot` can win
+against other bots in multiple environments, so that later on I'll be able
+to implement a more complex system into my own game.
+
+Honestly, I should have used composition instead of inheritance, the code
+started to look like a mess, primarily because of all the dependencies. Also,
+it's incredibly difficult to take into account every single action that all
+the different bots can take - and there was only 3. Probably the most optimal
+path would be to give a label to different strategies, like `Coward`,
+`Unpredictable`, `Berserk`, and use that in case I want to expand those
+strategies even more later on. Or maybe scratch this idea entirely and do a
+one-size-fits-all approach, since it would take into account any action and
+adapt to it specifically, regardless of the other bot's stratety. Well, now
+I'm just rambling and just thinking what would be best in that occasion, so
+I'll stop for now. Thank you for reviewing my project!
